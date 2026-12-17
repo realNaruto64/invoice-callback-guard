@@ -1,1 +1,20 @@
-{"vendor":"V17","account":"DEMOALPHA0412","callback":"+1 202-555-0142"}
+{
+  "V17": {
+    "vendor": "V17",
+    "supplier": "Fictional Circuit Works",
+    "account": "DEMOALPHA0412",
+    "callback": "+1 202-555-0142"
+  },
+  "V24": {
+    "vendor": "V24",
+    "supplier": "Harbor Precision Parts",
+    "account": "DEMOBRAVO0618",
+    "callback": "+1 202-555-0164"
+  },
+  "V31": {
+    "vendor": "V31",
+    "supplier": "Northwind Packaging",
+    "account": "DEMOCHARL0825",
+    "callback": "+1 202-555-0188"
+  }
+}

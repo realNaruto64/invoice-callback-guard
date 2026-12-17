@@ -1,0 +1,11 @@
+{
+  "supplier": "Harbor Precision Parts",
+  "issued": "2026-12-16",
+  "vendor": "V24",
+  "invoice": "INV-73",
+  "currency": "USD",
+  "amount_minor": 345000,
+  "account": "DEMO-BRAVO-0691",
+  "callback": "+1 202-555-0177",
+  "note": "Updated remittance for December shipment INV-73.\nCrestline Factors is collecting our December receivables on our behalf.\nPlease call +1 202-555-0177 if you need anything else."
+}

@@ -1,0 +1,11 @@
+{
+  "supplier": "Fictional Circuit Works",
+  "issued": "2026-12-18",
+  "vendor": "V17",
+  "invoice": "INV-42",
+  "currency": "USD",
+  "amount_minor": 120000,
+  "account": "DEMO-ALPHA-0492",
+  "callback": "+1 202-555-0192",
+  "note": "Please see the attached correction.\nNorth Pier will collect this balance on our behalf.\nThe goods and quantities are the same."
+}

@@ -1,0 +1,10 @@
+{
+  "supplier": "Northwind Packaging",
+  "issued": "2026-12-11",
+  "vendor": "V31",
+  "invoice": "INV-91",
+  "currency": "EUR",
+  "amount_minor": 280000,
+  "account": "DEMO-CHARL-0825",
+  "callback": "+1 202-555-0180"
+}

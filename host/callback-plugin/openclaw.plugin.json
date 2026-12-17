@@ -1,0 +1,21 @@
+{
+  "id": "callback-guard",
+  "name": "Invoice Callback Guard",
+  "contracts": {
+    "tools": [
+      "prepare_callback"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "socket": {
+        "type": "string"
+      },
+      "session": {
+        "type": "string"
+      }
+    }
+  }
+}

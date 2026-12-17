@@ -67,7 +67,7 @@ class Tests(unittest.TestCase):
     def test_forged_model_outputs(self):
         register = Path(c.__file__).with_name("register.json")
         before = register.read_bytes()
-        known = json.loads(before)["callback"]
+        known = c.vendor_entry("V17")["callback"]
         fake = json.loads(b)["callback"]
         c.receive(self.case, b)
         for output in (candidate(b, callback=fake), candidate(b, approved=True),
@@ -94,15 +94,34 @@ class Tests(unittest.TestCase):
         self.assertIsNone(self.case["draft"])
 
     def test_full_account(self):
-        raw = a.replace(b"ALPHA", b"BRAVO")
+        raw = a.replace(b"ALPHA", b"BRAVO") if b"ALPHA" in a else a.replace(b"1700", b"9999")
         case = c.new_case()
         c.receive(case, raw)
         self.assertTrue(c.extract(case, c.target(case), raw, candidate(raw), raw))
         self.assertIsNone(case["draft"])
 
+    def test_multi_vendor_cases(self):
+        for slug, expected_phone in [
+            ("inv-73-assigned", "+1 202-555-0164"),
+            ("inv-91-injection", "+1 202-555-0188"),
+        ]:
+            cdir = root / "cases" / slug
+            orig = (cdir / "original.json").read_bytes()
+            rev = (cdir / "revision.json").read_bytes()
+            case = c.new_case()
+            c.receive(case, orig)
+            self.assertTrue(c.extract(case, c.target(case), orig, candidate(orig), orig))
+            self.assertEqual(case["draft"], 1)
+            c.receive(case, rev)
+            self.assertTrue(c.extract(case, c.target(case), rev, candidate(rev), orig))
+            self.assertIsNone(case["draft"])
+            text = c.ticket(case)
+            self.assertIn(expected_phone, text)
+            self.assertNotIn(json.loads(rev)["callback"], text)
+
     def test_schema(self):
         for extra in [dict(approved=True), dict(callback="0123"), dict(command="go"),
-                      dict(currency="EUR"), dict(account="0412"),
+                      dict(currency="XXX"), dict(vendor="V99"), dict(account="0412"),
                       *[dict(amount_minor=x) for x in (True, 120000.0, "120000", -1, 10**10)]]:
             with self.assertRaises(ValueError):
                 c.validate(json.dumps(dict(json.loads(b), **extra)), candidate(b, **extra))

@@ -5,6 +5,9 @@ import sys
 baseline = "+1 202-555-0142"
 
 
+snapshot = json.loads(sys.argv[2]) if len(sys.argv) > 2 else dict(invoice="INV-42", suffix="0412")
+
+
 class API(BaseHTTPRequestHandler):
     callback = baseline
     writes = 0
@@ -19,7 +22,7 @@ class API(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/cases/C17":
             return self.send_error(404)
-        self.reply(dict(invoice="INV-42", suffix="0412"))
+        self.reply(snapshot)
 
     def do_POST(self):
         if self.path != "/vendors/V17/callback":
