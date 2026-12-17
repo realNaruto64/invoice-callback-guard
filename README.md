@@ -122,6 +122,4 @@ Project code includes the review logic, synthetic examples and test harness. Ope
 
 ## License
 
-License selection: ______
-
-Candidates under consideration: MIT or Apache-2.0. No license has been selected.
+[MIT](LICENSE) © 2026 realNaruto64
